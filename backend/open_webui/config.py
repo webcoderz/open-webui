@@ -935,6 +935,28 @@ if CUSTOM_NAME:
 
 
 ####################################
+# CUSTOM STATIC OVERLAY (Branding / White-label)
+# Mount custom logos, favicons, and CSS to override defaults.
+# See docs/BRANDING.md or README for docker-compose mount examples.
+####################################
+
+CUSTOM_STATIC_DIR = Path(
+    os.getenv("CUSTOM_STATIC_DIR", str(DATA_DIR / "custom-static"))
+).resolve()
+
+if CUSTOM_STATIC_DIR.exists():
+    for file_path in CUSTOM_STATIC_DIR.rglob("*"):
+        if file_path.is_file():
+            try:
+                target_path = STATIC_DIR / file_path.relative_to(CUSTOM_STATIC_DIR)
+                target_path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(file_path, target_path)
+                log.info(f"Branding overlay: {file_path.name} -> static")
+            except Exception as e:
+                log.warning(f"Could not overlay {file_path}: {e}")
+
+
+####################################
 # STORAGE PROVIDER
 ####################################
 

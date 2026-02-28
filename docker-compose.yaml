@@ -16,6 +16,8 @@ services:
     container_name: open-webui
     volumes:
       - open-webui:/app/backend/data
+      # Optional: mount custom logos, favicons, custom.css (see docs/BRANDING.md)
+      # - ./branding:/app/backend/data/custom-static
     depends_on:
       - ollama
     ports:
