@@ -1,0 +1,15 @@
+/* Custom branding styles - rename to custom.css
+ * These override default Open WebUI styles.
+ * Use browser DevTools to inspect elements and find selectors.
+ */
+
+/* Example: Change primary accent color */
+:root {
+  /* --color-primary-500: #2563eb; */
+  /* --color-primary-600: #1d4ed8; */
+}
+
+/* Example: Adjust logo size in sidebar */
+/* img[src*="logo.png"] {
+  max-height: 2.5rem;
+} */
